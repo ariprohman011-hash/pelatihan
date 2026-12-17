@@ -1,0 +1,70 @@
+{
+  "status": "success",
+  "batch_info": "Batch Januari - Februari 2027 (Diskon Early Bird Aktif)",
+  "workshops": [
+    {
+      "id": "WS-101",
+      "judul": "Full-Stack Web Engineering dengan Modern JavaScript",
+      "kategori": "Web Development",
+      "mentor": "Rifki, S.Kom. (Senior Frontend Engineer)",
+      "jadwal": "Sabtu & Minggu, 16–17 Jan 2027",
+      "durasi": "12 Jam Intensif",
+      "biaya": 350000,
+      "promo": "Hemat 20%",
+      "gambar": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80",
+      "silabus": [
+        "Arsitektur HTML5 Semantik & CSS Grid/Flexbox Modern",
+        "Manipulasi DOM, Asynchronous JS & Fetch/AJAX API",
+        "Studi Kasus: Membangun Dashboard Web Interaktif"
+      ]
+    },
+    {
+      "id": "WS-102",
+      "judul": "Data Analytics & Business Intelligence dengan Python",
+      "kategori": "Data & AI",
+      "mentor": "Arip Rohman, M.Kom. (Lead Data Analyst)",
+      "jadwal": "Sabtu & Minggu, 23–24 Jan 2027",
+      "durasi": "14 Jam Intensif",
+      "biaya": 425000,
+      "promo": "Terpopuler",
+      "gambar": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80",
+      "silabus": [
+        "Data Cleaning & Exploratory Data Analysis (Pandas)",
+        "Visualisasi Metrik Bisnis & Storytelling Data",
+        "Automasi Laporan Eksekutif Berbasis Dataset Nyata"
+      ]
+    },
+    {
+      "id": "WS-103",
+      "judul": "UI/UX Product Design & Design System di Figma",
+      "kategori": "UI/UX Design",
+      "mentor": "M. Reyhan Fatwa Perdana (Principal Product Designer)",
+      "jadwal": "Sabtu, 30 Jan 2027",
+      "durasi": "8 Jam Praktik",
+      "biaya": 275000,
+      "promo": "Kuota Terbatas",
+      "gambar": "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=700&q=80",
+      "silabus": [
+        "Riset Kebutuhan Pengguna & Information Architecture",
+        "Auto-Layout, Variables, dan Component Tokens di Figma",
+        "Usability Testing & Developer Handoff"
+      ]
+    },
+    {
+      "id": "WS-104",
+      "judul": "Backend REST API & Database Security Fundamental",
+      "kategori": "Web Development",
+      "mentor": "Galang, M.T. (Cloud & Security Architect)",
+      "jadwal": "Sabtu & Minggu, 6–7 Feb 2027",
+      "durasi": "12 Jam Intensif",
+      "biaya": 390000,
+      "promo": "Batch Baru",
+      "gambar": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80",
+      "silabus": [
+        "Perancangan Skema Database Relasional & Indexing",
+        "Autentikasi JWT, Validasi Input & Pencegahan SQL Injection",
+        "Dokumentasi API & Deployment ke Server Cloud"
+      ]
+    }
+  ]
+}

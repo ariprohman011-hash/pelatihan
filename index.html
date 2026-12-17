@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillUp Academy — Platform Pelatihan & Sertifikasi Industri</title>
+  <meta name="description" content="Tingkatkan keahlian teknologi dan karier digital Anda melalui workshop intensif bersama praktisi industri." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS Terpisah -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- ==================== HEADER & NAVIGASI SEMANTIK ==================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="SkillUp Academy Beranda">
+        <span class="brand-badge">SU</span>
+        <div class="brand-text">
+          <strong>SkillUp</strong><span>Academy</span>
+        </div>
+      </a>
+
+      <!-- Tombol Hamburger Mobile -->
+      <button type="button" class="nav-toggle" id="btnMobileNav" aria-label="Buka Menu Navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+        <ul>
+          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
+          <li><a href="#katalog" class="nav-link">Program Workshop</a></li>
+          <li><a href="#pendaftaran" class="nav-link">Pendaftaran</a></li>
+          <li><a href="#peserta" class="nav-link">Data Peserta</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section id="beranda" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            Batch Q1 2027 Resmi Dibuka • Kuota Terbatas
+          </div>
+          <h1>Kuasai Keahlian Digital Langsung dari Praktisi Industri.</h1>
+          <p class="hero-subtitle">
+            Kurikulum berbasis studi kasus nyata, pendampingan intensif, dan sertifikat kompetensi terverifikasi untuk akselerasi karier teknologi Anda.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn btn-primary">Jelajahi Program</a>
+            <a href="#pendaftaran" class="btn btn-outline">Daftar Sekarang</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>4.9/5</strong>
+              <span>Rating Alumni</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>2.400+</strong>
+              <span>Lulusan Tersertifikasi</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Praktik & Portofolio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-showcase">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
+              alt="Suasana sesi praktik coding dan diskusi kelompok di SkillUp Academy"
+              loading="eager"
+            />
+            <div class="floating-card">
+              <div class="fc-icon">✓</div>
+              <div>
+                <strong>Sertifikat & Portofolio</strong>
+                <p>Siap dilampirkan untuk melamar kerja</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATALOG PROGRAM WORKSHOP (DILENGKAPI AJAX JSON) -->
+    <section id="katalog" class="section-padding bg-surface">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="section-eyebrow">Katalog Pelatihan</span>
+            <h2>Program Workshop Unggulan</h2>
+            <p class="section-desc">Pilih program yang sesuai dengan target karier Anda. Klik rincian silabus atau muat jadwal batch terbaru via AJAX.</p>
+          </div>
+
+          <!-- Tombol Trigger AJAX Eksternal JSON -->
+          <div class="ajax-controls">
+            <button type="button" id="btnLoadAjax" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              Sinkronkan Jadwal & Promo (AJAX)
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Umpan Balik AJAX -->
+        <div id="ajaxStatusAlert" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+        <!-- Filter Kategori -->
+        <div class="category-tabs" id="categoryTabs">
+          <button type="button" class="tab-btn active" data-category="Semua">Semua Program</button>
+          <button type="button" class="tab-btn" data-category="Web Development">Web Development</button>
+          <button type="button" class="tab-btn" data-category="Data & AI">Data & AI</button>
+          <button type="button" class="tab-btn" data-category="UI/UX Design">UI/UX Design</button>
+        </div>
+
+        <!-- Grid Kartu Workshop (Dirender dinamis dari data/workshops.json via $.ajax) -->
+        <div class="workshop-grid" id="workshopContainer">
+          <div class="loading-state">Memuat katalog pelatihan dari server...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FORMULIR PENDAFTARAN & PEMBAYARAN TAGIHAN -->
+    <section id="pendaftaran" class="section-padding">
+      <div class="container registration-layout">
+        <div class="reg-info">
+          <span class="section-eyebrow">Registrasi Online</span>
+          <h2>Amankan Kursi Pelatihan Anda Sekarang</h2>
+          <p>
+            Isi formulir di samping dengan data yang valid. Setelah pendaftaran tercatat, sistem akan menerbitkan tagihan resmi beserta Virtual Account atau kode QRIS siap pindai.
+          </p>
+
+          <ul class="benefit-list">
+            <li>
+              <strong>Akses Rekaman & Modul Seumur Hidup</strong>
+              <span>Materi PDF, repository kode, dan rekaman kelas dapat diakses kapan saja.</span>
+            </li>
+            <li>
+              <strong>Grup Konsultasi Eksklusif</strong>
+              <span>Diskusi langsung dengan mentor dan sesama peserta selama 30 hari pasca-kelas.</span>
+            </li>
+            <li>
+              <strong>Bantuan Review CV & LinkedIn</strong>
+              <span>Sesi bedah portofolio khusus untuk peserta yang menyelesaikan proyek akhir.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="reg-form-card">
+          <form id="formPendaftaran" novalidate>
+            <div class="form-header">
+              <h3>Formulir Pendaftaran Peserta</h3>
+              <p>Kolom bertanda <span class="required-mark">*</span> wajib diisi.</p>
+            </div>
+
+            <!-- Notifikasi Form (Error / Sukses) -->
+            <div id="formFeedback" class="form-feedback hidden" role="alert"></div>
+
+            <div class="form-group">
+              <label for="namaLengkap">Nama Lengkap <span class="required-mark">*</span></label>
+              <input type="text" id="namaLengkap" name="namaLengkap" placeholder="Contoh: Arip Rohman" autocomplete="name" />
+              <small class="error-msg" id="errNama"></small>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="emailPeserta">Alamat Email <span class="required-mark">*</span></label>
+                <input type="email" id="emailPeserta" name="emailPeserta" placeholder="nama@email.com" autocomplete="email" />
+                <small class="error-msg" id="errEmail"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="noTelepon">Nomor WhatsApp <span class="required-mark">*</span></label>
+                <input type="tel" id="noTelepon" name="noTelepon" placeholder="081234567890" autocomplete="tel" />
+                <small class="error-msg" id="errTelepon"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pilihWorkshop">Pilih Program Workshop <span class="required-mark">*</span></label>
+              <select id="pilihWorkshop" name="pilihWorkshop">
+                <option value="">-- Pilih Program Pelatihan --</option>
+              </select>
+              <small class="error-msg" id="errWorkshop"></small>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="tanggalMulai">Tanggal Jadwal Batch <span class="required-mark">*</span></label>
+                <input type="date" id="tanggalMulai" name="tanggalMulai" />
+                <small class="error-msg" id="errTanggal"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="tipePeserta">Kategori Peserta <span class="required-mark">*</span></label>
+                <select id="tipePeserta" name="tipePeserta">
+                  <option value="Mahasiswa / Pelajar">Mahasiswa / Pelajar</option>
+                  <option value="Umum / Profesional">Umum / Profesional</option>
+                  <option value="Delegasi Perusahaan">Delegasi Perusahaan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="metodePembayaran">Metode Pembayaran <span class="required-mark">*</span></label>
+              <select id="metodePembayaran" name="metodePembayaran">
+                <option value="QRIS (All E-Wallet & Mobile Banking)">QRIS (All E-Wallet & Mobile Banking)</option>
+                <option value="Transfer Virtual Account BCA">Transfer Virtual Account BCA</option>
+                <option value="Transfer Virtual Account Mandiri">Transfer Virtual Account Mandiri</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="catatanTambahan">Catatan atau Kebutuhan Khusus (Opsional)</label>
+              <textarea id="catatanTambahan" name="catatanTambahan" rows="3" placeholder="Tuliskan latar belakang singkat atau ekspektasi Anda mengikuti kelas ini..."></textarea>
+            </div>
+
+            <!-- Ringkasan Biaya Otomatis (DOM Update saat select berubah) -->
+            <div class="cost-summary-box" id="costSummaryBox">
+              <span>Estimasi Biaya Investasi:</span>
+              <strong id="displayBiaya">Rp 0</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Daftar & Terbitkan Tagihan</button>
+          </form>
+
+          <!-- Panel Tagihan Workshop Setelah Mendaftar -->
+          <div id="tagihanBox" class="invoice-panel hidden" aria-live="polite">
+            <div class="invoice-header">
+              <div>
+                <span class="invoice-eyebrow">Tagihan Pendaftaran Workshop</span>
+                <h4 id="invKodeTagihan">INV-000000</h4>
+              </div>
+              <span id="invStatusBadge" class="status-badge status-pending">Menunggu Pembayaran</span>
+            </div>
+
+            <!-- Wadah Gambar QRIS Dinamis (Muncul saat metode QRIS dipilih) -->
+            <div id="qrisPaymentContainer" class="qris-card hidden">
+              <div class="qris-top-bar">
+                <span class="qris-logo-text">QRIS</span>
+                <span class="qris-merchant">SKILLUP ACADEMY INDONESIA</span>
+              </div>
+              <p class="qris-nmid">NMID: ID1026098821405 • A01</p>
+              <div class="qris-frame">
+                <img id="invQrisImage" src="" alt="Kode QRIS Pembayaran Workshop" />
+              </div>
+              <p class="qris-scan-hint">Pindai kode QR di atas menggunakan aplikasi Mobile Banking atau E-Wallet (GoPay, OVO, DANA, ShopeePay, LinkAja).</p>
+            </div>
+
+            <div class="invoice-details">
+              <div class="invoice-row">
+                <span>Nama Peserta</span>
+                <strong id="invNama">-</strong>
+              </div>
+              <div class="invoice-row">
+                <span>Program Pelatihan</span>
+                <strong id="invProgram">-</strong>
+              </div>
+              <div class="invoice-row">
+                <span>Metode Pembayaran</span>
+                <strong id="invMetode">-</strong>
+              </div>
+              <div class="invoice-row" id="invRekeningRow">
+                <span>Nomor Virtual Account</span>
+                <strong id="invRekening">-</strong>
+              </div>
+              <div class="invoice-row invoice-total">
+                <span>Total Tagihan</span>
+                <strong id="invNominal">Rp 0</strong>
+              </div>
+            </div>
+
+            <p class="invoice-note" id="invCatatanBayar">
+              Silakan selesaikan pembayaran sesuai nominal di atas, lalu klik tombol konfirmasi pembayaran untuk memverifikasi status kepesertaan.
+            </p>
+
+            <div class="invoice-actions">
+              <button type="button" id="btnKonfirmasiBayar" class="btn btn-primary" data-id="">
+                Saya Sudah Membayar
+              </button>
+              <a href="#peserta" class="btn btn-outline">Lihat di Daftar Peserta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DAFTAR & PENGELOLAAN DATA PESERTA -->
+    <section id="peserta" class="section-padding bg-surface">
+      <div class="container">
+        <div class="section-header-flex">
+          <div>
+            <span class="section-eyebrow">Database Kepesertaan</span>
+            <h2>Daftar Peserta Terdaftar</h2>
+            <p class="section-desc">Data tersimpan di browser menggunakan Array & <code>localStorage</code>. Anda dapat mencari peserta, melihat/membayar tagihan, maupun menghapus data.</p>
+          </div>
+
+          <div class="table-actions">
+            <input type="search" id="searchPeserta" class="search-input" placeholder="Cari nama, email, atau kode tagihan..." aria-label="Cari peserta" />
+            <button type="button" id="btnResetDemo" class="btn btn-outline-sm" title="Muat ulang data contoh awal">Reset Data Demo</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="tabelPeserta">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Peserta & Tagihan</th>
+                <th>Kontak (Email & WA)</th>
+                <th>Program Pelatihan</th>
+                <th>Jadwal & Kategori</th>
+                <th>Biaya</th>
+                <th>Status Bayar</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPeserta">
+              <!-- Diisi secara dinamis melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer-info">
+          <span>Total Peserta Ditampilkan: <strong id="totalPesertaCount">0</strong> orang</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo footer-logo">
+          <span class="brand-badge">SU</span>
+          <div class="brand-text">
+            <strong>SkillUp</strong><span>Academy</span>
+          </div>
+        </div>
+        <p>
+          Pusat pelatihan teknologi terapan untuk mahasiswa, fresh graduate, dan profesional muda di Indonesia.
+        </p>
+      </div>
+
+      <div>
+        <h4>Navigasi Cepat</h4>
+        <ul class="footer-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#katalog">Katalog Workshop</a></li>
+          <li><a href="#pendaftaran">Formulir Pendaftaran</a></li>
+          <li><a href="#peserta">Data Peserta</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Hubungi Sekretariat</h4>
+        <ul class="footer-contact">
+          <li>Jl. Raya Serang–Jakarta Km. 5, Serang, Banten</li>
+          <li>Email: admisi@skillupacademy.id</li>
+          <li>WhatsApp: +62 821-2422-5399</li>
+          <li>Jam Operasional: Senin – Sabtu (08.00 – 17.00 WIB)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 SkillUp Academy Indonesia. Proyek UAS Pemrograman Web 1 — Sistem Informasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script JavaScript Terpisah -->
+  <script src="js/app.js"></script>
+</body>
+</html>
